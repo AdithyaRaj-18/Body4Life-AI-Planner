@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Body 4 Life | AI Fitness</title>
+    <style>
+        /* Modern Minimalist Palette */
+        :root {
+            --primary: #2c3e50;    /* Steel Blue */
+            --accent: #27ae60;     /* Health Green */
+            --bg-body: #f4f7f6;    /* Soft Gray */
+            --bg-card: #ffffff;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --border: #dcdde1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        .layout {
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+            height: 100vh;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            flex: 0 0 320px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar h2 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+        }
+
+        .profile-stat {
+            background: #fcfcfc;
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .stat-value {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Main Chat Area */
+        .main-panel {
+            flex: 1;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .app-header {
+            padding: 20px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .app-header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        #chat-window {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #ffffff;
+        }
+
+        /* Message Bubbles */
+        .msg {
+            margin-bottom: 20px;
+            max-width: 85%;
+            padding: 15px;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+
+        .msg-user {
+            background: #e1f5fe;
+            border-left: 5px solid #03a9f4;
+            margin-left: auto;
+        }
+
+        .msg-ai {
+            background: #f9f9f9;
+            border-left: 5px solid var(--accent);
+            margin-right: auto;
+        }
+
+        /* Input Bar */
+        .input-bar {
+            padding: 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary);
+        }
+
+        button {
+            padding: 10px 20px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: opacity 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        button:disabled {
+            background: #ccc;
+        }
+
+        .gen-btn {
+            background: #e67e22; /* Warning/Action Orange */
+        }
+
+        /* Progress Bar */
+        .progress-box {
+            margin-bottom: 20px;
+        }
+        .bar-bg {
+            height: 8px;
+            background: #eee;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .bar-fill {
+            height: 100%;
+            background: var(--accent);
+            width: 0%;
+            transition: width 0.4s;
+        }
+
+        @media (max-width: 768px) {
+            .layout { flex-direction: column; height: auto; }
+            .sidebar { flex: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="layout">
+    <div class="sidebar">
+        <h2>Body 4 Life</h2>
+        
+        <div class="progress-box">
+            <div class="stat-label">Profile Completion</div>
+            <div class="bar-bg"><div class="bar-fill" id="barFill"></div></div>
+        </div>
+
+        <div id="sidebarData">
+            <p style="color: #999; font-size: 0.85rem; text-align: center;">Enter your details to begin your transformation.</p>
+        </div>
+
+        <button style="margin-top:auto; background: #c0392b;" onclick="location.reload()">Reset Session</button>
+    </div>
+
+    <div class="main-panel">
+        <header class="app-header">
+            <div>
+                <h1>Fitness Dashboard</h1>
+                <p style="font-size: 0.8rem; opacity: 0.8;">Custom Training & Nutrition AI</p>
+            </div>
+            <button class="gen-btn" id="genBtn" disabled onclick="generatePlan()">Generate Plan</button>
+        </header>
+
+        <div id="chat-window">
+            <div class="msg msg-ai">
+                <strong>Body 4 Life Assistant:</strong><br>
+                Welcome. To build your custom plan, please tell me your <strong>age, height, weight,</strong> and <strong>fitness goal</strong> (e.g., lose fat, gain muscle).
+            </div>
+        </div>
+
+        <div class="input-bar">
+            <input type="text" id="userInput" placeholder="Type your details here..." onkeypress="if(event.key==='Enter') send()">
+            <button onclick="send()">Send Message</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const userProfile = { age: null, height: null, weight: null, goal: null };
+    
+    function updateUI() {
+    const sidebar = document.getElementById('sidebarData');
+    // Align these keys exactly with the backend JSON schema
+    const fields = ['age', 'height', 'weight', 'goal', 'medical_conditions', 'medications'];
+    const requiredFields = ['age', 'height', 'weight', 'goal'];
+    
+    // Count only fields that are NOT null and NOT undefined
+    const filled = requiredFields.filter(f => userProfile[f] !== null && userProfile[f] !== undefined).length;
+    document.getElementById('barFill').style.width = (filled / requiredFields.length * 100) + '%';
+    
+    let html = '';
+    fields.forEach(f => {
+        // Only show if we have a real value
+        if (userProfile[f] !== null && userProfile[f] !== undefined) {
+            html += `<div class="profile-stat">
+                        <div class="stat-label">${f.replace('_', ' ')}</div>
+                        <div class="stat-value">${userProfile[f]}</div>
+                     </div>`;
+        }
+    });
+    
+    sidebar.innerHTML = html || '<p style="color: #999; font-size: 0.85rem; text-align: center;">Enter details to begin.</p>';
+    document.getElementById('genBtn').disabled = (filled < requiredFields.length);
+}
+
+    async function send() {
+    const input = document.getElementById('userInput');
+    const message = input.value.trim();
+    if (!message) return;
+
+    const win = document.getElementById('chat-window');
+    // Display User Message
+    win.innerHTML += `<div class="msg msg-user">${message}</div>`;
+    input.value = '';
+    win.scrollTop = win.scrollHeight;
+
+    try {
+        const response = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: message })
+        });
+
+        const data = await response.json();
+
+        // 1. Update the local profile object with data from the Agent
+        if (data.updates) {
+    Object.keys(data.updates).forEach(key => {
+        if (data.updates[key] !== null && userProfile[key] === null) {
+            userProfile[key] = data.updates[key];
+        }
+    });
+    updateUI();
+}
+
+
+        // 2. Display the Agent's actual follow-up response
+        win.innerHTML += `<div class="msg msg-ai"><strong>Assistant:</strong><br>${data.response}</div>`;
+        win.scrollTop = win.scrollHeight;
+
+    } catch (error) {
+        console.error("Error:", error);
+    }
+}
+
+    function generatePlan() {
+        const win = document.getElementById('chat-window');
+        win.innerHTML += `<div class="msg msg-ai" style="border-left-color: #e67e22">
+            <strong>PLAN GENERATED</strong><br>
+            Based on your Body 4 Life profile, we recommend a 4-day split focusing on compound movements and a protein-rich diet. Check your email for the full PDF.
+        </div>`;
+        win.scrollTop = win.scrollHeight;
+    }
+</script>
+
+</body>
+</html>
